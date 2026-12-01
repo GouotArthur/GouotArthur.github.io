@@ -394,13 +394,13 @@ const ICONS={
 };
 const LI='Lorem ipsum', LS='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.';
 const P=[
- {img:'p01',t:'Shaker',s:'Program',cat:'Motion design',k:'motion',sw:['ae','ai','pr'],yt:'btXKkgC8KA0',
+ {img:'p01',t:'Shaker',s:'Program',cat:'Motion design',k:'motion',sw:['ae','ai','pr'],yt:'sPpSQ7bP_YE',
   acc:"Une vidéo explicative pour présenter le programme d'accompagnement SHAKER de Genopole aux futurs candidats.",
   f:{ctx:'Alternance',client:'Genopole',an:'2024',dur:null,role:'Storyboard, animation'},
   defi:"Expliquer simplement un programme d'accompagnement de startups biotech, et donner envie aux porteurs de projets d'y candidater.",
   rep:"Un univers pédagogique d'icônes et d'illustrations animées. J'ai écrit le storyboard, puis animé les chiffres clés et les étapes du programme sur un rythme qui laisse le temps de comprendre.",
   res:"Diffusée par Genopole pour promouvoir le programme SHAKER auprès des porteurs de projets."},
- {img:'p02',t:'Bioket',cat:'Motion design',k:'motion',sw:['ae','ai','pr'],yt:'67aksfpwPp8',
+ {img:'p02',t:'Bioket',cat:'Motion design',k:'motion',sw:['ae','ai','pr'],yt:'ce82qm_GJBI',
   acc:"Une vidéo courte pour annoncer la présence de Genopole au salon international BIOKET.",
   f:{ctx:'Alternance',client:'Genopole',an:'2025',dur:null,role:'Animation'},
   defi:"Valoriser l'expertise de Genopole sur un événement international et capter l'attention en quelques secondes.",
@@ -412,13 +412,13 @@ const P=[
   defi:"Faire passer un message fort sur les fake news en 45 secondes, à un public jeune et saturé de contenus.",
   rep:"Un univers numérique sombre où les informations se déforment et se multiplient jusqu'à brouiller le réel. Glitchs, interfaces et sound design renforcent la sensation de manipulation. J'en ai aussi profité pour m'exercer à la 3D, que j'utilisais pour la première fois.",
   res:"2ᵉ place au concours de mon école."},
- {img:'p04',t:'Emerit',s:'Levée de fonds',cat:'Montage vidéo / Motion design',k:'montage',sw:['ae','ai','pr'],yt:'ce82qm_GJBI',tc:'Partie motion design : 1:02 – 1:30',
+ {img:'p04',t:'Emerit',s:'Levée de fonds',cat:'Montage vidéo / Motion design',k:'montage',sw:['ae','ai','pr'],yt:'67aksfpwPp8',tc:'Partie motion design : 1:02 – 1:30',
   acc:"Le témoignage du fondateur d'EMERIT pour accompagner la levée de fonds de l'entreprise.",
   f:{ctx:'Alternance chez Genopole',client:'Genopole et EMERIT',an:'2025',dur:null,role:'Tournage, montage, habillage graphique, motion design'},
   defi:"Convaincre de futurs investisseurs en racontant de façon claire et sincère l'histoire et le potentiel d'une entreprise innovante.",
   rep:"J'ai associé l'interview du fondateur à des séquences animées qui expliquent la mission, les avancées et les ambitions de l'entreprise. La partie motion design (1:02 – 1:30) rend les informations clés plus accessibles.",
   res:"Utilisée par Genopole et EMERIT pour communiquer sur la levée de fonds."},
- {img:'p05',t:'Emerit',s:'Hackathon',cat:'Montage vidéo / Motion design',k:'montage',sw:['ae','ai','pr'],yt:'sPpSQ7bP_YE',tc:'Partie motion design : 1:00 – 1:32',
+ {img:'p05',t:'Emerit',s:'Hackathon',cat:'Montage vidéo / Motion design',k:'montage',sw:['ae','ai','pr'],yt:'btXKkgC8KA0',tc:'Partie motion design : 1:00 – 1:32',
   acc:"Les temps forts du hackathon D4GEN 2024 organisé par Genopole, où EMERIT a remporté le prix coup de cœur.",
   f:{ctx:'Alternance chez Genopole',client:'Genopole',an:'2025',dur:null,role:'Captation, interviews, montage, motion design'},
   defi:"Retranscrire l'énergie d'un hackathon et valoriser l'engagement des participants dans un format court.",
@@ -462,6 +462,7 @@ const PICTO={
   court:'<svg viewBox="0 0 100 100"><rect x="14" y="40" width="72" height="46"/><path d="M14 40 L80 22 L84 36 L18 54" fill="none"/><path class="f" d="M26 35.5 L36 32.8 L42 46 L32 48.7 Z M48 29.6 L58 26.9 L64 40 L54 42.7 Z"/><path d="M14 54 H86"/><path d="M26 66 H54 M26 75 H44"/></svg>',
   soon:'<svg viewBox="0 0 100 100" style="stroke:var(--muted)"><path d="M50 30 V70 M30 50 H70"/><path d="M16 28 V16 H28 M72 16 H84 V28 M84 72 V84 H72 M28 84 H16 V72" stroke-dasharray="4 4"/></svg>'
 };
+const DIM={p01:[1032,594],p02:[1032,594],p03:[1032,594],p04:[1032,591],p05:[1032,591],p06:[894,598],p07:[645,738],p08:[1032,591],p10:[1032,591]};
 const SWN={ae:'After Effects',ai:'Illustrator',pr:'Premiere Pro',id:'InDesign'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const pad=n=>String(n).padStart(2,'0');
@@ -525,8 +526,8 @@ function pj(p,i,n){
   const url=p.yt?`https://youtu.be/${p.yt}`:null, img=`img/${p.img}.jpg`;
   const alt=`Visuel du projet ${p.t}${p.s?' '+p.s:''}`;
   const media=url
-    ?`<a class="pj-vis" href="${url}" target="_blank" rel="noopener" aria-label="Voir la vidéo ${esc(p.t)} sur YouTube"><img src="${img}" alt="${esc(alt)}"><span class="pj-play" aria-hidden="true"><i></i>Lire la vidéo</span></a>`
-    :`<div class="pj-vis${p.poster?' poster':''}"><img src="${img}" alt="${esc(alt)}"></div>`;
+    ?`<a class="pj-vis" href="${url}" target="_blank" rel="noopener" aria-label="Voir la vidéo ${esc(p.t)} sur YouTube"><img src="${img}" alt="${esc(alt)}" width="${DIM[p.img][0]}" height="${DIM[p.img][1]}"><span class="pj-play" aria-hidden="true"><i></i>Lire la vidéo</span></a>`
+    :`<div class="pj-vis${p.poster?' poster':''}"><img src="${img}" alt="${esc(alt)}" width="${DIM[p.img][0]}" height="${DIM[p.img][1]}"></div>`;
   const f=p.f;
   const cells=[['Contexte',f.ctx],['Client',f.client],['Année',f.an],[f.durL||'Durée',f.dur],['Rôle',f.role]].filter(c=>c[1]!==false).map(([k,v])=>[k,todo(v)]);
   return `<article class="pj${i%2?' rev':''}" id="pj-${i}">
@@ -604,17 +605,41 @@ function theme(t){
   </section>
 </div>`;
 }
-let spyObs=null;
-function spy(){
-  if(spyObs) spyObs.disconnect();
-  const arts=[...document.querySelectorAll('.pj')], btns=[...document.querySelectorAll('.th-index [data-go]')], prog=document.getElementById('prog');
-  if(!arts.length) return;
-  const n=arts.length, set=i=>{btns.forEach((b,j)=>b.classList.toggle('on',j===i)); if(prog) prog.textContent=pad(i+1)+' / '+pad(n);};
-  set(0);
-  spyObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting) set(arts.indexOf(e.target));});},{rootMargin:'-140px 0px -55% 0px'});
-  arts.forEach(a=>spyObs.observe(a));
+let spyOff=null, spySet=null, spyLock=0;
+function spyOffset(){
+  const nav=document.querySelector('.nav'), bar=document.querySelector('.th-index');
+  return (nav?nav.offsetHeight:0)+(bar?bar.offsetHeight:0)+20;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const el=document.getElementById(b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+function spy(){
+  if(spyOff){spyOff();spyOff=null;}
+  const arts=[...document.querySelectorAll('.pj')], btns=[...document.querySelectorAll('.th-index [data-go]')], prog=document.getElementById('prog');
+  if(!arts.length){spySet=null;return;}
+  const n=arts.length;
+  spySet=i=>{btns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-current',j===i?'true':'false');}); if(prog) prog.textContent=pad(i+1)+' / '+pad(n);};
+  const update=()=>{
+    if(Date.now()<spyLock) return;
+    const o=Math.max(spyOffset()+40,window.innerHeight*0.45); let i=0;
+    arts.forEach((a,j)=>{ if(a.getBoundingClientRect().top<=o) i=j; });
+    const atBottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4;
+    if(atBottom && arts[n-1].getBoundingClientRect().top<window.innerHeight) i=n-1;
+    spySet(i);
+  };
+  let raf=0; const onS=()=>{ if(!raf) raf=requestAnimationFrame(()=>{raf=0;update();}); };
+  window.addEventListener('scroll',onS,{passive:true}); window.addEventListener('resize',onS);
+  const onEnd=()=>{spyLock=0;update();}; window.addEventListener('scrollend',onEnd);
+  spyOff=()=>{window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS);window.removeEventListener('scrollend',onEnd);};
+  update();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]'); if(!b) return;
+  const el=document.getElementById(b.dataset.go); if(!el) return;
+  const i=[...document.querySelectorAll('.pj')].indexOf(el);
+  const y=el.getBoundingClientRect().top+window.scrollY-spyOffset()+4;
+  const smooth=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(spySet&&i>=0) spySet(i);
+  spyLock=Date.now()+1200;
+  window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+});
 
 const view=document.getElementById('view');
 let current=null;
