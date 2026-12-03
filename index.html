@@ -244,6 +244,12 @@ a.pj-vis:hover .pj-play i{border-left-color:#0b0b0b}
 .pj-fiche dd{margin:0;font-size:.88rem;color:var(--fg)}
 .pj-sheet.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:640px){.pj-sheet.two{grid-template-columns:1fr}}
+.pj-video video{display:block;width:100%;height:auto;background:#000}
+.pj-video .pj-fb{display:none;position:relative}
+.pj-video .pj-fb img{display:block;width:100%;height:auto}
+.pj-video.nofile video{display:none}
+.pj-video.nofile .pj-fb{display:block}
+.pj-video.nofile .pj-fb .pj-play{opacity:1}
 .pj-tc{font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--c)}
 .todo{color:#ffd166;background:rgba(255,209,102,.08);border-bottom:1px dashed #ffd166;padding:0 3px;font-style:italic}
 
@@ -406,7 +412,7 @@ const P=[
   defi:"Valoriser l'expertise de Genopole sur un événement international et capter l'attention en quelques secondes.",
   rep:"Une vidéo rythmée qui reprend les codes de l'innovation et des biotechnologies. J'ai intégré les éléments de communication du salon et travaillé les transitions pour une diffusion en ligne comme sur place.",
   res:"Diffusée par Genopole pour promouvoir sa participation au salon BIOKET."},
- {img:'p03',t:'Shock',s:'Teaching',cat:'Motion design + 3D',k:'motion',sw:['ae','ai'],yt:'pyE6iW6SH04',
+ {img:'p03',t:'Shock',s:'Teaching',cat:'Motion design + 3D',k:'motion',sw:['ae','ai'],yt:'WTqw6UT1Mgw',file:'video/shock-teaching.mp4',
   acc:"45 secondes pour sensibiliser les jeunes aux mécanismes de la désinformation sur les réseaux sociaux.",
   f:{ctx:"Concours de mon école",client:false,an:'2025',dur:'45 s',role:'Direction artistique, storyboard, animation 2D/3D, sound design'},
   defi:"Faire passer un message fort sur les fake news en 45 secondes, à un public jeune et saturé de contenus.",
@@ -525,7 +531,9 @@ const todo=(v,ph)=>v==null?`<span class="todo" title="À compléter">${ph||LI}</
 function pj(p,i,n){
   const url=p.yt?`https://youtu.be/${p.yt}`:null, img=`img/${p.img}.jpg`;
   const alt=`Visuel du projet ${p.t}${p.s?' '+p.s:''}`;
-  const media=url
+  const media=p.file
+    ?`<div class="pj-vis pj-video"><video controls preload="metadata" playsinline poster="${img}" width="${DIM[p.img][0]}" height="${DIM[p.img][1]}" aria-label="Vidéo ${esc(p.t)}"><source src="${p.file}" type="video/mp4" onerror="this.closest('.pj-vis').classList.add('nofile')"></video><a class="pj-fb" href="${url}" target="_blank" rel="noopener" aria-label="Voir la vidéo ${esc(p.t)} sur YouTube"><img src="${img}" alt="${esc(alt)}" width="${DIM[p.img][0]}" height="${DIM[p.img][1]}"><span class="pj-play" aria-hidden="true"><i></i>Voir sur YouTube</span></a></div>`
+    :url
     ?`<a class="pj-vis" href="${url}" target="_blank" rel="noopener" aria-label="Voir la vidéo ${esc(p.t)} sur YouTube"><img src="${img}" alt="${esc(alt)}" width="${DIM[p.img][0]}" height="${DIM[p.img][1]}"><span class="pj-play" aria-hidden="true"><i></i>Lire la vidéo</span></a>`
     :`<div class="pj-vis${p.poster?' poster':''}"><img src="${img}" alt="${esc(alt)}" width="${DIM[p.img][0]}" height="${DIM[p.img][1]}"></div>`;
   const f=p.f;
@@ -542,7 +550,7 @@ function pj(p,i,n){
         ${cells.map(([k,v])=>`<div${k==='Rôle'?' class="w"':''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}
         <div><dt>Logiciels</dt><dd class="swr">${swHtml(p.sw)}</dd></div>
       </dl>
-      ${url?`<div class="pj-act"><a class="btn pj-btn" href="${url}" target="_blank" rel="noopener">Voir la vidéo ↗</a>${p.tc?`<span class="pj-tc">${esc(p.tc)}</span>`:''}</div>`:''}
+      ${url?`<div class="pj-act"><a class="btn pj-btn" href="${url}" target="_blank" rel="noopener">${p.file?'Voir sur YouTube ↗':'Voir la vidéo ↗'}</a>${p.tc?`<span class="pj-tc">${esc(p.tc)}</span>`:''}</div>`:''}
     </div>
   </div>
   <div class="pj-sheet${p.res===false?' two':''}">
